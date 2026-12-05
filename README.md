@@ -1,17 +1,22 @@
 # Solo Dev AI Team (`solo-dev-team`)
 
-Plugin đội ngũ AI 4 vai trò dùng lại cho nhiều dự án trên **Google Antigravity**, thiết kế theo kiến trúc **2 lớp** để tối ưu token, kiểm soát chất lượng code và tận dụng hiệu quả gói Google AI Pro.
+Plugin đội ngũ AI 4 vai trò dùng lại cho nhiều dự án trên **Google Antigravity**, thiết kế theo kiến trúc **2 lớp** và chế độ **Auto-Orchestrator (v1.1.0)** để bạn chỉ cần trao đổi tự nhiên với 1 AI duy nhất mà vẫn tối ưu token và tận dụng hiệu quả gói Google AI Pro.
 
-## 1. Cấu trúc đội ngũ (Lớp 1 — Dùng chung)
+## 1. Cơ chế Auto-Orchestrator & Cấu trúc đội ngũ (Lớp 1 — Dùng chung)
+
+Từ bản **v1.1.0**, Agent chính mặc định đóng vai **Tech Lead / Orchestrator**:
+- **Việc nhỏ** (hỏi đáp nhanh, sửa 1–2 dòng): tự xử lý trực tiếp, không tạo subagent để tránh tốn token.
+- **Dự án / tính năng mới**: tự động điều phối theo luồng `researcher` (subagent `flash`/`flash_lite`) → `architect` (chốt `SPEC.md` tại **1 Checkpoint** để bạn duyệt) → `builder` (code + test từng milestone) → `qa-reviewer` (chạy kiểm thử & soát lỗi).
+- Bạn vẫn có thể gọi trực tiếp tên từng skill (`architect`, `researcher`, `builder`, `qa-reviewer`) bất cứ lúc nào nếu muốn.
 
 | Thành viên | Vai trò | Mục tiêu tối ưu token |
 | :--- | :--- | :--- |
-| `@architect` | Chốt bài toán, giới hạn MVP 3–5 ngày, viết `SPEC.md` | Ngăn code lan man, chốt scope trước khi tốn token thực thi |
-| `@researcher` | Tra cứu thư viện, API, datasheet, tìm kiếm codebase | Chạy subagent model nhẹ (`flash`/`flash_lite`), trả tóm tắt < 30 dòng |
-| `@builder` | Code từng milestone theo `SPEC.md`, viết test, ưu tiên script | Diff tối giản, tách task phụ sang Google Jules chạy nền trên cloud |
-| `@qa-reviewer` | Chạy test, rà soát lỗi/bảo mật/sandbox, kiểm tra UI qua Browser | Chỉ báo cáo Pass/Fail & lỗi cụ thể theo `file:line` |
+| `architect` | Chốt bài toán, giới hạn MVP 3–5 ngày, viết `SPEC.md` | Ngăn code lan man, chốt scope trước khi tốn token thực thi |
+| `researcher` | Tra cứu thư viện, API, datasheet, tìm kiếm codebase | Chạy subagent model nhẹ (`flash`/`flash_lite`), trả tóm tắt < 30 dòng |
+| `builder` | Code từng milestone theo `SPEC.md`, viết test, ưu tiên script | Diff tối giản, tách task phụ sang Google Jules chạy nền trên cloud |
+| `qa-reviewer` | Chạy test, rà soát lỗi/bảo mật/sandbox, kiểm tra UI qua Browser | Chỉ báo cáo Pass/Fail & lỗi cụ thể theo `file:line` |
 
-- `rules/AGENTS.md`: Luật lõi luôn bật (phân tầng model, cách ly ngữ cảnh, dùng script thay LLM cho dữ liệu lớn, nhắc `/compact`).
+- `rules/AGENTS.md`: Luật Orchestrator luôn bật (tự động điều phối, phân tầng model, cách ly ngữ cảnh, dùng script thay LLM, nhắc `/compact`).
 - `templates/`: Bộ mẫu `AGENTS.template.md` và `SPEC.template.md` để khởi tạo nhanh Lớp 2 cho mỗi dự án mới.
 
 ## 2. Kích hoạt Plugin vào Antigravity (trên Windows)
