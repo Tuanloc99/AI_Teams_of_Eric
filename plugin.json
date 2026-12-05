@@ -1,0 +1,14 @@
+{
+  "name": "solo-dev-team",
+  "displayName": "Solo Dev AI Team",
+  "version": "1.0.0",
+  "author": "Eric",
+  "repository": "https://github.com/Tuanloc99/AI_Teams_of_Eric",
+  "description": "Reusable 4-role AI engineering team (Architect, Researcher, Builder, QA Reviewer) optimized for token efficiency and building personal micro-tools.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Kích hoạt @architect: Biến ý tưởng công cụ mới của tôi thành SPEC.md gọn nhẹ (MVP 3-5 ngày)",
+    "Kích hoạt @researcher: Tìm và so sánh 3 giải pháp/thư viện tốt nhất cho yêu cầu hiện tại",
+    "Kích hoạt @qa-reviewer: Chạy test, kiểm tra lỗi và đánh giá chất lượng code hiện tại"
+  ]
+}
